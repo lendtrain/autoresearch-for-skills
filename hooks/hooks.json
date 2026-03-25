@@ -1,0 +1,29 @@
+{
+  "description": "Autoresearch hooks: auto-screenshot HTML outputs and verify dashboard completion before stopping",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/auto-screenshot.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/verify-dashboard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
